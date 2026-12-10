@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html ng-app="">
+<head>
+    <title>AngularJS Login Form</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        .err {
+            color: red;
+        }
+
+        .ok {
+            color: green;
+        }
+
+        input.ng-invalid.ng-touched {
+            border-color: red;
+        }
+
+        input.ng-valid.ng-touched {
+            border-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Login Form</h2>
+
+    <form name="f"
+          ng-submit="ok=(u=='user' && p=='123456')"
+          novalidate>
+
+        Username:<br>
+
+        <input name="u" ng-model="u"
+               required ng-minlength="3">
+
+        <div class="err"
+             ng-show="f.u.$touched && f.u.$invalid">
+
+            <span ng-show="f.u.$error.required">
+                Username is required.
+            </span>
+
+            <span ng-show="f.u.$error.minlength">
+                Minimum 3 characters required.
+            </span>
+
+        </div><br>
+
+        Password:<br>
+
+        <input type="password" name="p" ng-model="p"
+               required ng-minlength="6">
+
+        <div class="err"
+             ng-show="f.p.$touched && f.p.$invalid">
+
+            <span ng-show="f.p.$error.required">
+                Password is required.
+            </span>
+
+            <span ng-show="f.p.$error.minlength">
+                Minimum 6 characters required.
+            </span>
+
+        </div><br>
+
+        <button ng-disabled="f.$invalid">Login</button>
+
+    </form>
+
+    <p class="ok" ng-if="ok === true">
+        Login successful!
+    </p>
+
+    <p class="err" ng-if="ok === false">
+        Invalid username or password.
+    </p>
+
+</body>
+</html>
